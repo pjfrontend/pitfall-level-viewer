@@ -1,60 +1,27 @@
 {
-  "name": "pitfall-level-viewer",
-  "homepage": "https://philjonas.github.io/pitfall-level-viewer/",
-  "version": "0.1.0",
+  "name": "pitfall-lfsr-explorer",
   "private": true,
-  "dependencies": {
-    "@testing-library/jest-dom": "^5.11.4",
-    "@testing-library/react": "^11.1.0",
-    "@testing-library/user-event": "^12.1.10",
-    "@types/jest": "^26.0.15",
-    "@types/node": "^12.0.0",
-    "@types/react": "^17.0.0",
-    "@types/react-dom": "^17.0.0",
-    "@types/react-router-dom": "^5.1.8",
-    "eslint": "^7.30.0",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-plugin-prettier": "^3.4.0",
-    "gh-pages": "^3.2.3",
-    "mobx": "^6.3.2",
-    "mobx-react": "^7.2.0",
-    "npm": "^7.19.0",
-    "onchange": "^7.1.0",
-    "prettier": "^2.3.2",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-router-dom": "^5.2.0",
-    "react-scripts": "4.0.3",
-    "typescript": "^4.1.2",
-    "web-vitals": "^1.0.1"
-  },
+  "version": "0.2.0",
+  "type": "module",
   "scripts": {
-    "start": "npm run lint && react-scripts start",
-    "prebuild": "rmdir docs",
-    "build": "npm run lint && react-scripts build",
-    "postbuild": "mv build docs",
-    "test": "npm run lint && react-scripts test",
-    "eject": "react-scripts eject",
-    "lint": "prettier --config .prettierrc.js \"./src/**/*.{ts,tsx,js,jsx}\" --write",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d docs"
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "dependencies": {
+    "mobx": "^7.1.8",
+    "mobx-react": "^10.0.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
   }
 }
