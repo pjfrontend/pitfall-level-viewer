@@ -1,20 +1,19 @@
 import {MASK_1_BYTE, SCREEN_DATA_001} from '../state/constants';
+import {stepBackward, stepForward} from './Lfsr';
 
-export const left_random = (value: number): number => {
-  let r = value & MASK_1_BYTE;
-  const t = (r >> 6) ^ (r >> 5) ^ (r >> 4) ^ r;
-  r >>= 1;
-  r |= t << 7;
-  return r & MASK_1_BYTE;
-};
+/**
+ * Pitfall! keeps no level data. Every screen is one byte, and the next byte
+ * is the previous one pushed through an 8 bit LFSR.
+ *
+ * Naming note: these names follow the direction the player walks, so
+ * `right_random` is the forward (left shifting) LFSR step and `left_random`
+ * is its inverse.
+ */
+export const left_random = (value: number): number =>
+  stepBackward(value & MASK_1_BYTE, 8);
 
-export const right_random = (value: number): number => {
-  let r = value & MASK_1_BYTE;
-  const t = (r >> 7) ^ (r >> 5) ^ (r >> 4) ^ (r >> 3);
-  r <<= 1;
-  r |= t & 1;
-  return r & MASK_1_BYTE;
-};
+export const right_random = (value: number): number =>
+  stepForward(value & MASK_1_BYTE, 8);
 
 export const wrapAroundScreenIndex = (value: number): number => {
   if (value < 1) {

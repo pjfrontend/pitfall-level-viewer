@@ -1,0 +1,41 @@
+.kv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.kv:last-child {
+  border-bottom: 0;
+}
+
+.kv-k {
+  flex: 0 0 9.5rem;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kv-v {
+  flex: 1 1 10rem;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.kv[data-tone='tree'] .kv-v {
+  color: var(--tree);
+}
+.kv[data-tone='pit'] .kv-v {
+  color: var(--pit);
+}
+.kv[data-tone='object'] .kv-v {
+  color: var(--object);
+}
+.kv[data-tone='tap'] .kv-v {
+  color: var(--tap);
+}

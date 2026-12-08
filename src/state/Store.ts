@@ -4,6 +4,7 @@ import {
   wrapAroundScreenIndex,
   right_random,
   left_random,
+  getScreenDataByIndex,
 } from '../helpers/PitfallAlgo';
 
 export interface StoreProps {
@@ -18,6 +19,7 @@ export const initialStore: StoreProps = {
 
 export const store: StoreProps = observable({...initialStore});
 
+/** Walk one screen left (-1) or right (+1) by stepping the LFSR. */
 export const nextLevel = action(
   (state: StoreProps, newScreenIndex: number): void => {
     const nextFn: (value: number) => number =
@@ -26,5 +28,17 @@ export const nextLevel = action(
     state.screenIndex = wrapAroundScreenIndex(
       state.screenIndex + newScreenIndex
     );
+  }
+);
+
+/** Jump straight to a screen (1-255). Replays the LFSR from screen 1. */
+export const goToScreen = action(
+  (state: StoreProps, screenIndex: number): void => {
+    if (!Number.isFinite(screenIndex)) {
+      return;
+    }
+    const index = wrapAroundScreenIndex(Math.round(screenIndex));
+    state.screenIndex = index;
+    state.stageData = getScreenDataByIndex(index);
   }
 );

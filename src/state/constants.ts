@@ -63,3 +63,36 @@ export const TREASURES = [
   TREASURE_GOLD,
   TREASURE_RING,
 ];
+
+/**
+ * Which bits of the screen byte decide what. Shared by the bit strip, the
+ * stage panel and the explainer so the colours and wording never drift.
+ */
+export const BIT_FIELDS = [
+  {
+    id: 'tree',
+    label: 'Trees',
+    from: 7,
+    to: 6,
+    detail: 'Picks one of 4 tree layouts',
+  },
+  {
+    id: 'pit',
+    label: 'Pit',
+    from: 5,
+    to: 3,
+    detail: 'Picks one of 8 pit types',
+  },
+  {
+    id: 'object',
+    label: 'Object',
+    from: 2,
+    to: 0,
+    detail: 'Picks the log, fire, snake or treasure',
+  },
+] as const;
+
+export type BitFieldId = (typeof BIT_FIELDS)[number]['id'];
+
+export const fieldForBit = (bit: number): BitFieldId =>
+  BIT_FIELDS.find(f => bit <= f.from && bit >= f.to)!.id;

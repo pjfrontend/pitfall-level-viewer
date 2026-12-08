@@ -1,7 +1,41 @@
-.atari-button{
-    cursor: pointer;
-    border: 1px dashed lightgreen;
-    color: lightgreen;
-    padding: 4px;
-    user-select: none;
+.atari-button {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--phosphor);
+  background: linear-gradient(180deg, rgba(125, 255, 155, 0.14), rgba(125, 255, 155, 0.03));
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
+  user-select: none;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease,
+    color 0.2s ease;
+}
+
+.atari-button:hover:not(:disabled) {
+  color: #04140a;
+  background: var(--phosphor);
+  box-shadow: 0 0 24px rgba(125, 255, 155, 0.55), 0 6px 18px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.atari-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 0 10px rgba(125, 255, 155, 0.4);
+}
+
+.atari-button.is-active {
+  color: #04140a;
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 22px rgba(255, 194, 75, 0.45);
+}
+
+.atari-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }

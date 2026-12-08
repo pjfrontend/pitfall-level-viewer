@@ -6,21 +6,46 @@ import {
   getVine,
   getTreePattern,
 } from '../helpers/ScreenAnalyser';
+import {SCREEN_DATA_001} from '../state/constants';
+import {KeyValue} from './KeyValue';
 
 export interface StageDataPanelProps {
   stageData?: number;
 }
 
 export const StageDataPanel = ({
-  stageData,
+  stageData = SCREEN_DATA_001,
 }: StageDataPanelProps): JSX.Element => {
   return (
-    <div>
-      <p data-testid="pit-type">Pit Type: {getPitType(stageData)}</p>
-      <p data-testid="path-obj">Path Objects: {getPathObject(stageData)}</p>
-      <p data-testid="underworld">Underworld: {getUnderworld(stageData)}</p>
-      <p data-testid="is-vine">Vine: {`${getVine(stageData)}`}</p>
-      <p data-testid="tree-pat">Tree Pattern: {getTreePattern(stageData)}</p>
+    <div className="stage-data">
+      <KeyValue
+        testId="pit-type"
+        label="Pit Type"
+        tone="pit"
+        value={getPitType(stageData)}
+      />
+      <KeyValue
+        testId="path-obj"
+        label="Path Objects"
+        tone="object"
+        value={getPathObject(stageData)}
+      />
+      <KeyValue
+        testId="underworld"
+        label="Underworld"
+        value={getUnderworld(stageData)}
+      />
+      <KeyValue
+        testId="is-vine"
+        label="Vine"
+        value={`${getVine(stageData)}`}
+      />
+      <KeyValue
+        testId="tree-pat"
+        label="Tree Pattern"
+        tone="tree"
+        value={getTreePattern(stageData)}
+      />
     </div>
   );
 };

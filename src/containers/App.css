@@ -1,12 +1,17 @@
 .App {
-  text-align: left;
-  width: 80%;
-  margin: auto;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
 }
 
-.buttons-wrapper{
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  max-width: 800px;
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muted);
 }

@@ -1,0 +1,136 @@
+.bit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.bit-group {
+  --accent: var(--muted);
+  padding: 0.6rem 0.6rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.bit-group[data-field='tree'] {
+  --accent: var(--tree);
+}
+.bit-group[data-field='pit'] {
+  --accent: var(--pit);
+}
+.bit-group[data-field='object'] {
+  --accent: var(--object);
+}
+
+.bit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: calc(16 * 2.9rem);
+}
+
+.bit {
+  display: grid;
+  justify-items: center;
+  width: 2.55rem;
+  padding: 0.35rem 0 0.2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.45);
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.bit-value {
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.bit-index {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.bit[data-on='1'] {
+  background: color-mix(in srgb, var(--accent) 22%, #000);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.bit[data-on='1'] .bit-value {
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+}
+
+/* LFSR taps get a cyan underline so you can see what is being XORed */
+.bit[data-tap] {
+  border-color: var(--tap);
+  box-shadow: 0 2px 0 var(--tap), 0 0 14px rgba(89, 224, 255, 0.35);
+}
+
+.bit[data-tap] .bit-index {
+  color: var(--tap);
+  font-weight: 700;
+}
+
+.bit-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.bit-caption strong {
+  font-family: var(--font-pixel);
+  font-weight: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bit-caption code {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+@media (max-width: 520px) {
+  .bit {
+    width: 2rem;
+  }
+  .bit-value {
+    font-size: 0.95rem;
+  }
+  .bit-row {
+    max-width: calc(16 * 2.35rem);
+  }
+}
+
+/* Field view (Pitfall byte): keep all 8 bits on one row inside the side panel */
+.bit-strip:not([data-width]) {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+.bit-strip:not([data-width]) .bit-group {
+  flex: 1 1 auto;
+  padding: 0.45rem;
+}
+
+.bit-strip:not([data-width]) .bit-row {
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+}
+
+.bit-strip:not([data-width]) .bit {
+  width: 1.7rem;
+}
+
+.bit-strip:not([data-width]) .bit-value {
+  font-size: 0.95rem;
+}
