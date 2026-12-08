@@ -12,7 +12,7 @@ This project takes that trick apart:
 * **How it works** - a written walkthrough of the whole idea, with tables
   generated from the same code the app runs.
 
-**Live demo:** <https://philjonas.github.io/pitfall-level-viewer/>
+**Live demo:** https://pjfrontend.github.io/pitfall-level-viewer/
 
 ## The idea in 60 seconds
 
